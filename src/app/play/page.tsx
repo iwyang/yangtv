@@ -803,13 +803,15 @@ function PlayPageClient() {
 
           // 清洗逻辑：去除冒号、空格，并剥离后缀
           // 这样 "捕风追影粤语" 和 "捕风追影" 都会变成 "捕风追影"
-          const cleanSource = sourceTitle.replace(/[:：\s+]/g, '').replace(suffixRegex, '');
-          const cleanMain = mainTitle.replace(/[:：\s+]/g, '').replace(suffixRegex, '');
+          const cleanSource = sourceTitle.replace(/[:：\s+]/g, '').replace(suffixRegex, '$1');
+          const cleanMain = mainTitle.replace(/[:：\s+]/g, '').replace(suffixRegex, '$1');
 
           // ★ 条件 A：标题匹配（核心改进）
           // ★ 修改为：标题开头匹配 (startsWith)
           // 解决 "疯狂动物城" 匹配到 "构建疯狂动物城" 的问题
-          const isTitleMatch = cleanSource.startsWith(cleanMain) || cleanMain.startsWith(cleanSource);
+          const isTitleMatch = 
+            Boolean(cleanSource && cleanMain) &&
+            (cleanSource.startsWith(cleanMain) || cleanMain.startsWith(cleanSource));
           
           if (!isTitleMatch) return false;
           
