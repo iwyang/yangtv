@@ -769,7 +769,10 @@ function PlayPageClient() {
         } else {
           const perfectMatches = rawResults.filter((r: SearchResult) => {
             const rTitleClean = r.title.trim().toLowerCase().replace(/[:：\s+]/g, '');
-            return rTitleClean === mainTitleClean;
+            const yearMatch = videoYearRef.current
+              ? r.year?.toString().toLowerCase() === videoYearRef.current.toString().toLowerCase()
+              : true;
+            return rTitleClean === mainTitleClean && yearMatch;
           });
           
           if (perfectMatches.length > 0) {
